@@ -1,0 +1,220 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MineMarket</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        background: #111;
+        color: white;
+        font-family: "Press Start 2P", cursive;
+        text-align: center;
+      }
+
+      h1 {
+        margin-top: 30px;
+      }
+
+      .categories {
+        margin-top: 30px;
+      }
+
+      .categories button {
+        margin: 5px;
+        padding: 10px;
+        font-family: "Press Start 2P";
+        background: #22c55e;
+        border: 3px solid black;
+        cursor: pointer;
+      }
+
+      .shop {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 25px;
+        margin-top: 40px;
+      }
+
+      .item {
+        background: #2b2b2b;
+        border: 4px solid black;
+        width: 200px;
+        padding: 20px;
+        box-shadow: 6px 6px 0px black;
+      }
+
+      .item img {
+        width: 80px;
+        height: 80px;
+      }
+
+      button.buy {
+        margin-top: 10px;
+        padding: 10px;
+        font-family: "Press Start 2P";
+        background: #22c55e;
+        border: 3px solid black;
+        cursor: pointer;
+      }
+
+      .cart {
+        margin-top: 40px;
+        border-top: 3px solid white;
+        padding-top: 20px;
+      }
+
+      .checkout {
+        margin-top: 20px;
+        padding: 15px;
+        background: orange;
+        border: 3px solid black;
+        cursor: pointer;
+        font-family: "Press Start 2P";
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>🧱 MineMarket</h1>
+    <p>Minecraft Item Shop</p>
+
+    <!-- kategori -->
+    <div class="categories">
+      <button onclick="showCategory('all')">All</button>
+      <button onclick="showCategory('food')">Food</button>
+      <button onclick="showCategory('armor')">Armor</button>
+      <button onclick="showCategory('block')">Block</button>
+    </div>
+
+    <div class="shop">
+      <!-- FOOD -->
+      <div class="item food">
+        <img
+          src="https://static.wikia.nocookie.net/minecraft_gamepedia/images/5/5e/Raw_Beef.png"
+        />
+        <h3>Beef</h3>
+        <p>Rp2.000</p>
+        <button class="buy" onclick="addItem('Beef', 2000)">Buy</button>
+      </div>
+
+      <div class="item food">
+        <img
+          src="https://static.wikia.nocookie.net/minecraft_gamepedia/images/e/e8/Wheat.png"
+        />
+        <h3>Wheat</h3>
+        <p>Rp3.000 / stack</p>
+        <button class="buy" onclick="addItem('Wheat', 1000)">Buy</button>
+      </div>
+
+      <!-- ARMOR -->
+      <div class="item armor">
+        <img
+          src="https://static.wikia.nocookie.net/minecraft_gamepedia/images/3/37/Diamond_Chestplate.png"
+        />
+        <h3>Diamond Armor</h3>
+        <p>Rp15.000</p>
+        <button class="buy" onclick="addItem('Diamond Armor', 15000)">
+          Buy
+        </button>
+      </div>
+      <div class="item armor">
+        <img
+          src="https://static.wikia.nocookie.net/minecraft_gamepedia/images/3/37/Diamond_Chestplate.png"
+        />
+        <h3>Iron Armor</h3>
+        <p>Rp8.000</p>
+        <button class="buy" onclick="addItem('Iron Armor', 15000)">Buy</button>
+      </div>
+
+      <!-- BLOCK -->
+      <div class="item block">
+        <img
+          src="https://static.wikia.nocookie.net/minecraft_gamepedia/images/c/c4/Stone.png"
+        />
+        <h3>Stone</h3>
+        <p>Rp2000 / stack</p>
+        <button class="buy" onclick="addItem('Stone', 500)">Buy</button>
+      </div>
+
+      <div class="item block">
+        <img
+          src="https://static.wikia.nocookie.net/minecraft_gamepedia/images/0/0c/Diamond.png"
+        />
+        <h3>Diamond</h3>
+        <p>Rp5.000</p>
+        <button class="buy" onclick="addItem('Diamond', 5000)">Buy</button>
+      </div>
+
+      <div class="item block">
+        <img
+          src="https://static.wikia.nocookie.net/minecraft_gamepedia/images/0/0c/Diamond.png"
+        />
+        <h3>iron</h3>
+        <p>Rp5.000 / stack</p>
+        <button class="buy" onclick="addItem('Iron', 5000)">Buy</button>
+      </div>
+
+      <div class="item block">
+        <img
+          src="https://static.wikia.nocookie.net/minecraft_gamepedia/images/0/0c/Diamond.png"
+        />
+        <h3>LApis Lazuli</h3>
+        <p>Rp6.000 / stack</p>
+        <button class="buy" onclick="addItem('Lapis Lazuli', 6000)">Buy</button>
+      </div>
+    </div>
+
+    <!-- cart -->
+    <div class="cart">
+      <h2>🛒 Cart</h2>
+      <div id="cartList"></div>
+      <h3>Total: Rp<span id="total">0</span></h3>
+      <button class="checkout" onclick="checkout()">Checkout WhatsApp</button>
+    </div>
+
+    <script>
+      let cart = [];
+      let total = 0;
+
+      function addItem(nama, harga) {
+        cart.push(nama + " - Rp" + harga);
+        total += harga;
+        updateCart();
+      }
+
+      function updateCart() {
+        document.getElementById("cartList").innerHTML = cart.join("<br>");
+        document.getElementById("total").innerText = total;
+      }
+
+      function checkout() {
+        let pesan = "Halo admin MineMarket, saya mau beli:%0A";
+        cart.forEach((i) => (pesan += i + "%0A"));
+        pesan += "%0ATotal: Rp" + total;
+
+        window.open("https://wa.me/628XXXXXXXXXX?text=" + pesan);
+      }
+
+      function showCategory(cat) {
+        let items = document.querySelectorAll(".item");
+        items.forEach((i) => {
+          if (cat === "all") {
+            i.style.display = "block";
+          } else if (i.classList.contains(cat)) {
+            i.style.display = "block";
+          } else {
+            i.style.display = "none";
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
